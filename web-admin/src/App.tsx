@@ -1,0 +1,42 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { LoginPage } from './pages/LoginPage';
+import { MeetingsPage } from './pages/MeetingsPage';
+import { MeetingDetailPage } from './pages/MeetingDetailPage';
+import { apiClient } from './services/api';
+
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+  if (!apiClient.isAuthenticated()) {
+    return <Navigate to="/login" replace />;
+  }
+  return <>{children}</>;
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/meetings"
+          element={
+            <PrivateRoute>
+              <MeetingsPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/meetings/:id"
+          element={
+            <PrivateRoute>
+              <MeetingDetailPage />
+            </PrivateRoute>
+          }
+        />
+        <Route path="/" element={<Navigate to="/meetings" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+

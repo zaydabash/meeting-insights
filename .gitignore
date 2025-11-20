@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+
+# Environment - IMPORTANT: Never commit .env files!
+.env
+.env.local
+.env.*.local
+*.env
+!*.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Backend
+backend/uploads/
+backend/*.db
+backend/*.sqlite
+backend/venv/
+
+# Web Admin
+web-admin/node_modules/
+web-admin/dist/
+web-admin/.env
+
+# iOS
+ios-app/*.xcodeproj/xcuserdata/
+ios-app/*.xcworkspace/xcuserdata/
+ios-app/DerivedData/
+ios-app/*.xcworkspace/xcshareddata/
+ios-app/Pods/
+*.xcworkspace
+!*.xcworkspace/contents.xcworkspacedata
+
+# Logs
+*.log
+/tmp/
+
+# Database
+*.sqlite
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
